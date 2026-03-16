@@ -1,15 +1,231 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Betty Li Hou</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Betty Hou</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg1: #eef2f7;
+            --bg2: #f9fbfd;
+            --card: rgba(255, 255, 255, 0.85);
+            --text: #1f2937;
+            --muted: #5f6b7a;
+            --accent: #355c9a;
+            --accent-light: #e8eefb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, var(--bg1), var(--bg2));
+            line-height: 1.65;
+        }
+
+        .page {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 60px 22px 80px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 34px;
+            align-items: center;
+            padding: 34px;
+            border-radius: 28px;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 12px 40px rgba(52, 84, 124, 0.12);
+        }
+
+        .photo-wrap {
+            background: white;
+            padding: 10px;
+            border-radius: 24px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .photo-wrap img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: -0.03em;
+        }
+
+        .subtitle {
+            margin: 10px 0 18px;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        .intro {
+            font-size: 1.04rem;
+            max-width: 700px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 50px;
+            height: 50px;
+
+            background: white;
+            border-radius: 12px;
+
+            color: #1f2937;
+            text-decoration: none;
+
+            box-shadow:
+                0 6px 18px rgba(0, 0, 0, 0.08),
+                0 2px 6px rgba(0, 0, 0, 0.08);
+
+            transition: transform 0.15s ease,
+                box-shadow 0.15s ease;
+        }
+
+        .links a:hover {
+            transform: translateY(-2px);
+            box-shadow: box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16),
+                0 4px 10px rgba(0, 0, 0, 0.08);
+            background: var(--accent-light);
+        }
+
+        .links i {
+            margin-right: 6px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 24px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(52, 84, 124, 0.10);
+        }
+
+        .card.full {
+            grid-column: 1 / -1;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 34px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 820px) {
+
+            .hero,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-wrap {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
+    <div class="page">
+        <section class="hero">
+            <div class="photo-wrap">
+                <img src="profile.jpg" alt="Profile photo of Betty Hou">
+            </div>
 
-<h1>Betty Li Hou</h1>
-<p>PhD Student in Computer Science at NYU.</p>
+            <div>
+                <h1>Betty Li Hou</h1>
+                <div class="subtitle">PhD Student in Computer Science · NYU Courant
+                    <!-- <a href="cv.pdf" target="_blank">CV</a> -->
+                </div>
 
-<h2>Research</h2>
-<p>Research blurb.</p>
+                <div class="links">
+                    <a href="https://scholar.google.com/citations?user=s8BO3fwAAAAJ&hl=en" target="_blank">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/betty-li-hou/" target="_blank">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:betty.li.hou@nyu.edu">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
 
+        <div class="grid">
+            <section class="card full">
+                <h2>Hi there!</h2>
+                <p>
+                    I'm a fourth-year student interested in understanding the risks, harms, and real-world implications
+                    of AI systems. My work spans evaluations, policy, privacy, and ethics,
+                    and has been recognized with a NeurIPS ML Safety Workshop Best Paper Award and
+                    COLM Spotlight. Over the course of my PhD, I've gotten the opportunity to work with UNESCO's Ethics
+                    of AI Unit, the NYU Policing Project, Markkula Center for Applied Ethics at Santa Clara
+                    University, and NYU School of Law.
+                </p>
+                <p>
+                    In my free time, I enjoy playing badminton and watching Taskmaster. I also lead the Women in CS-PhD
+                    (WiCS-PhD) student org with a great group of women. You can find me in Washington Square Park
+                    whenever the weather gets above 50 degrees.
+                </p>
+                <p>
+                    I'm very grateful to be supported by an NSF Graduate Research Fellowship
+                    Award and NYU DeepMind Scholarship.
+                </p>
+            </section>
+
+            <!-- <section class="card">
+                <h2>Research Interests</h2>
+                <p>
+                    
+                </p>
+            </section> -->
+        </div>
+
+        <footer>
+            © 2026 Betty Li Hou
+        </footer>
+    </div>
 </body>
+
 </html>
